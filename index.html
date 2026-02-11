@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsuko Senda | AI Consulting Portfolio</title>
+    <!-- Google Fonts: Noto Sans JP (日本語) & Montserrat (英語見出し用) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome (アイコン用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables & Color Scheme --- */
+        :root {
+            /* Light Mode (Default) */
+            --bg-color: #FFF0F5; /* 薄いピンク (LavenderBlush) */
+            --text-color: #3E2723; /* こげ茶色 (Dark Brown) */
+            --main-color: #C71585; /* 濃いピンク (MediumVioletRed) */
+            --accent-color: #5D4037; /* アクセントこげ茶 */
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --header-bg: rgba(255, 240, 245, 0.9);
+            --hero-overlay: rgba(62, 39, 35, 0.2);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode */
+            --bg-color: #2D2424; /* ダークブラウン/グレー */
+            --text-color: #FFF0F5; /* 薄いピンクをテキストに */
+            --main-color: #FF80AB; /* 暗背景でも映える明るめのピンク */
+            --accent-color: #D7CCC8; /* 薄いベージュ */
+            --card-bg: rgba(62, 39, 35, 0.8);
+            --header-bg: rgba(45, 36, 36, 0.9);
+            --hero-overlay: rgba(0, 0, 0, 0.6);
+        }
+
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Components --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--main-color);
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            box-shadow: 0 4px 15px rgba(199, 21, 133, 0.3);
+            border: 2px solid var(--main-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--main-color);
+            transform: translateY(-2px);
+        }
+
+        [data-theme="dark"] .btn:hover {
+            color: var(--main-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--main-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--header-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--main-color);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--main-color);
+            transform: rotate(15deg);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--hero-overlay);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 100px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 4px solid var(--main-color);
+            background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=688&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--main-color);
+        }
+
+        .profile-role {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .about-text h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            border-left: 5px solid var(--main-color);
+            padding-left: 15px;
+        }
+
+        .timeline {
+            margin-top: 30px;
+            position: relative;
+            border-left: 2px solid var(--main-color);
+            padding-left: 20px;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--main-color);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--main-color);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .timeline-content {
+            margin-top: 5px;
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            padding: 100px 0;
+            background-color: rgba(199, 21, 133, 0.05);
+        }
+
+        .contact-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 6px;
+            font-family: inherit;
+            background-color: rgba(255,255,255,0.9);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .form-control {
+            background-color: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--main-color);
+            box-shadow: 0 0 0 3px rgba(199, 21, 133, 0.1);
+        }
+
+        .submit-btn-wrapper {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background-color: var(--text-color);
+            border-color: var(--text-color);
+        }
+        
+        .submit-btn:hover {
+            color: var(--text-color);
+        }
+
+        .social-link {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .social-icon {
+            font-size: 2rem;
+            color: var(--main-color);
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-color);
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.8rem;
+        }
+
+        /* --- Animation Utilities --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                position: static;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">Etsuko.S</div>
+            <div class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">Unlock Future<br>with AI & Design.</h1>
+                <p class="hero-subtitle">「デジタルが苦手」を「強み」へ。豊富な専門家実績とAI活用で、<br>あなたのビジネスに革新とゆとりをもたらします。</p>
+                <a href="#contact" class="btn">お問い合わせ</a>
+            </div>
+            <div class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about container" id="about">
+            <h2 class="section-title fade-in">Who I am</h2>
+            
+            <div class="about-grid">
+                <!-- Left: Profile Image & Short Bio -->
+                <div class="profile-card fade-in">
+                    <div class="profile-img" aria-label="千田悦子 プロフィール画像"></div>
+                    <div class="profile-name">千田 悦子</div>
+                    <div class="profile-role">AI Consulting / Web Designer</div>
+                    <p style="font-size: 0.9rem; text-align: left; margin-top: 1rem;">
+                        はじめまして、AIコンサルティングの千田悦子です。<br>
+                        PCが苦手な事業者様に寄り添い、デザインとテクノロジーの力で業務改善をサポートいたします。
+                    </p>
+                </div>
+
+                <!-- Right: Career History -->
+                <div class="about-text fade-in">
+                    <h3>Career History</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2021.07</div>
+                            <div class="timeline-content">デジタル化応援隊専門家登録</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2021.12</div>
+                            <div class="timeline-content">中小企業119専門家派遣登録</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2022.03</div>
+                            <div class="timeline-content">いばらきグローバル推進機構専門家登録</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2022.07</div>
+                            <div class="timeline-content">Google式10X仕事デザイナー認定</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2023.04</div>
+                            <div class="timeline-content">
+                                経済産業省認可『わたしの起業応援団』<br>
+                                <small>PCが苦手な事業者のためのデジタル応援団 / 動画編集及びICT担当</small>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024.04</div>
+                            <div class="timeline-content">茨城県よろず支援拠点スタートアップサポーター</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024.07</div>
+                            <div class="timeline-content">エキスパートバンク事業専門家登録</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2026.04</div>
+                            <div class="timeline-content">よろず支援拠点茨城 コーディネーター</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container fade-in">
+                <h2 class="section-title">Get in Touch</h2>
+                
+                <p class="contact-intro">
+                    AIを活用して業務改善、業務時短されたい方、相談だけでもお気軽にどうぞ。<br>
+                    ２営業日以内に返信いたします。
+                </p>
+
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。\n（デモサイトのため送信されません）');">
+                    <div class="form-group">
+                        <label for="name" class="form-label">お名前</label>
+                        <input type="text" id="name" class="form-control" placeholder="山田 花子" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">メールアドレス</label>
+                        <input type="email" id="email" class="form-control" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">お問い合わせ内容</label>
+                        <textarea id="message" rows="5" class="form-control" placeholder="ご相談内容をご記入ください" required></textarea>
+                    </div>
+                    
+                    <div class="submit-btn-wrapper">
+                        <button type="submit" class="btn submit-btn">送信する</button>
+                    </div>
+                </form>
+
+                <div class="social-link">
+                    <a href="#" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram social-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Etsuko Senda. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Dark Mode Toggle Logic ---
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        });
+
+        // --- Intersection Observer for Animations ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
